@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/">&#10010; MediBook</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/book">Book Appointment</a>
+        <a href="/appointments">Appointments</a>
+    </div>
+</nav>
+<main class="container">
+    <h2>Booked Appointments</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${appointments}">
+                <td th:text="${a.id}">1</td>
+                <td th:text="${a.patient.name}">Patient</td>
+                <td th:text="${a.doctor.name}">Doctor</td>
+                <td th:text="${a.appointmentDate}">2026-01-01</td>
+                <td th:text="${a.appointmentTime}">10:00</td>
+                <td th:text="${a.reason}">Reason</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(appointments)}">
+                <td colspan="6" class="center">No appointments booked yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p><a class="btn" href="/">Back to Home</a></p>
+</main>
+</body>
+</html>

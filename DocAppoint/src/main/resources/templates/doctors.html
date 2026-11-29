@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/">&#10010; MediBook</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/book">Book Appointment</a>
+        <a href="/appointments">Appointments</a>
+    </div>
+</nav>
+<main class="container">
+    <h2>Our Doctors</h2>
+    <div class="cards">
+        <div class="card" th:each="doctor : ${doctors}">
+            <p class="muted">Doctor ID: <span th:text="${doctor.id}">1</span></p>
+            <h3 th:text="${doctor.name}">Dr. Name</h3>
+            <p class="spec" th:text="${doctor.specialization}">Specialization</p>
+            <p>Available: <span th:text="${doctor.availableTime}">10:00 AM - 1:00 PM</span></p>
+            <a class="btn" th:href="@{/book(doctorId=${doctor.id})}">Book Appointment</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

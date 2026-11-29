@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Appointment Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/">&#10010; MediBook</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/book">Book Appointment</a>
+        <a href="/appointments">Appointments</a>
+    </div>
+</nav>
+<main class="container hero">
+    <h1>Doctor Appointment Booking System</h1>
+    <p>Find a doctor, pick a convenient date and time, and book your appointment online in a few simple steps.</p>
+    <div class="button-row">
+        <a class="btn" href="/book">Book Appointment</a>
+        <a class="btn btn-light" href="/doctors">View Doctors</a>
+        <a class="btn btn-light" href="/appointments">View Appointments</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/">&#10010; MediBook</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/book">Book Appointment</a>
+        <a href="/appointments">Appointments</a>
+    </div>
+</nav>
+<main class="container">
+    <h2>Book an Appointment</h2>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}">Error</div>
+    <form class="form" th:action="@{/book}" method="post">
+        <label for="name">Patient Name *</label>
+        <input type="text" id="name" name="name" th:value="${name}" required>
+
+        <label for="email">Patient Email *</label>
+        <input type="email" id="email" name="email" th:value="${email}" required>
+
+        <label for="phone">Patient Phone Number *</label>
+        <input type="tel" id="phone" name="phone" th:value="${phone}" required>
+
+        <label for="doctorId">Select Doctor *</label>
+        <select id="doctorId" name="doctorId" required>
+            <option value="">-- Choose a doctor --</option>
+            <option th:each="d : ${doctors}"
+                    th:value="${d.id}"
+                    th:selected="${selectedDoctorId != null and selectedDoctorId == d.id}"
+                    th:text="${d.name + ' - ' + d.specialization + ' (' + d.availableTime + ')'}">Doctor</option>
+        </select>
+
+        <label for="date">Appointment Date *</label>
+        <input type="date" id="date" name="date" th:value="${date}" th:min="${today}" required>
+
+        <label for="time">Appointment Time *</label>
+        <input type="time" id="time" name="time" th:value="${time}" required>
+
+        <label for="reason">Reason for Appointment (optional)</label>
+        <textarea id="reason" name="reason" rows="3" th:text="${reason}"></textarea>
+
+        <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+</main>
+</body>
+</html>
