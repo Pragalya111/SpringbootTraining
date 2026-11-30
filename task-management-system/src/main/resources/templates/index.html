@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/}">Task Management System</a>
+        <span class="nav-label">Stay organized. Get things done.</span>
+    </div>
+</header>
+
+<main class="container">
+    <section class="intro">
+        <div>
+            <p class="eyebrow">MY WORKSPACE</p>
+            <h1>Manage your tasks</h1>
+            <p class="subheading">Create tasks, track progress, and finish what matters.</p>
+        </div>
+        <div class="task-count">
+            <strong th:text="${tasks.size()}">0</strong>
+            <span>Total tasks</span>
+        </div>
+    </section>
+
+    <div class="notice success" th:if="${message}" th:text="${message}"></div>
+    <div class="notice error" th:if="${error}" th:text="${error}"></div>
+
+    <section class="panel form-panel">
+        <h2>Add a new task</h2>
+        <form th:action="@{/tasks}" th:object="${task}" method="post">
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="title">Task title <span>*</span></label>
+                    <input id="title" type="text" th:field="*{title}" placeholder="What do you need to do?" required maxlength="150">
+                </div>
+                <div class="field full">
+                    <label for="description">Description</label>
+                    <textarea id="description" th:field="*{description}" rows="3" placeholder="Add a few details (optional)"></textarea>
+                </div>
+                <div class="field">
+                    <label for="priority">Priority</label>
+                    <select id="priority" th:field="*{priority}">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="dueDate">Due date</label>
+                    <input id="dueDate" type="date" th:field="*{dueDate}">
+                </div>
+            </div>
+            <button class="btn primary add-btn" type="submit">+ Add Task</button>
+        </form>
+    </section>
+
+    <section class="tasks-section">
+        <div class="section-heading">
+            <div>
+                <h2>Your tasks</h2>
+                <p>All tasks saved in your workspace</p>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(tasks)}">
+            <h3>No tasks yet</h3>
+            <p>Add your first task using the form above.</p>
+        </div>
+
+        <div class="task-list" th:unless="${#lists.isEmpty(tasks)}">
+            <article class="task-card" th:each="item : ${tasks}" th:classappend="${item.status == 'Completed'} ? ' completed' : ''">
+                <div class="task-main">
+                    <div class="task-title-row">
+                        <h3 th:text="${item.title}">Task title</h3>
+                        <span class="status" th:classappend="${item.status == 'Completed'} ? ' status-completed' : ' status-pending'"
+                              th:text="${item.status}">Pending</span>
+                    </div>
+                    <p class="task-description" th:if="${item.description != null and !item.description.isBlank()}"
+                       th:text="${item.description}">Description</p>
+                    <div class="task-meta">
+                        <span class="priority" th:classappend="${' priority-' + #strings.toLowerCase(item.priority)}"
+                              th:text="${item.priority + ' priority'}">Medium priority</span>
+                        <span th:if="${item.dueDate != null}" th:text="${'Due: ' + item.dueDate}">Due date</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <form th:if="${item.status != 'Completed'}" th:action="@{/tasks/{id}/complete(id=${item.id})}" method="post">
+                        <button class="btn complete-btn" type="submit">Mark Completed</button>
+                    </form>
+                    <form th:action="@{/tasks/{id}/delete(id=${item.id})}" method="post">
+                        <button class="btn delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>Simple Task Management System · Spring Boot + MySQL</footer>
+</body>
+</html>
