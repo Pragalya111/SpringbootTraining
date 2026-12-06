@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Flag Management</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+<header><p class="tag">WEEKLY PROJECT 2</p><h1>Feature Flag Management</h1>
+<p>Manage application features with simple ON and OFF controls.</p></header>
+<section class="stats">
+<div class="card"><span>Total Features</span><strong th:text="${total}">0</strong></div>
+<div class="card"><span>Enabled</span><strong th:text="${enabled}">0</strong></div>
+<div class="card"><span>Disabled</span><strong th:text="${total - enabled}">0</strong></div>
+</section>
+<section class="panel">
+<h2>Add New Feature</h2>
+<form class="add-form" action="/add" method="post">
+<input name="name" placeholder="Feature name" required>
+<input name="description" placeholder="Description">
+<label><input type="checkbox" name="enabled" value="true"> Enable now</label>
+<button type="submit">Add Feature</button>
+</form>
+</section>
+<section class="panel">
+<h2>Feature List</h2>
+<p class="empty" th:if="${#lists.isEmpty(flags)}">No features yet. Add your first feature above.</p>
+<div class="table-wrap" th:unless="${#lists.isEmpty(flags)}">
+<table><thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody><tr th:each="flag : ${flags}">
+<td th:text="${flag.name}">Feature</td><td th:text="${flag.description}">Description</td>
+<td><span class="status" th:classappend="${flag.enabled} ? ' on' : ' off'" th:text="${flag.enabled} ? 'Enabled' : 'Disabled'">Status</span></td>
+<td class="actions">
+<form th:action="@{/toggle/{id}(id=${flag.id})}" method="post"><button class="toggle" type="submit" th:text="${flag.enabled} ? 'Disable' : 'Enable'">Toggle</button></form>
+<form th:action="@{/delete/{id}(id=${flag.id})}" method="post"><button class="delete" type="submit">Delete</button></form>
+</td></tr></tbody></table></div>
+</section>
+<footer>Feature Flag Management System · Spring Boot</footer>
+</main>
+</body></html>
